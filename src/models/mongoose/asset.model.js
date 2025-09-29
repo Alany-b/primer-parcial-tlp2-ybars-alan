@@ -32,7 +32,14 @@ const AssetSchema = new Schema(
         default: []
     }
   },
-  { timestamps: true }
+  { timestamps: true,
+    toJSON:{virtuals:true}
+   }
 );
+//Virtual para traer las categorías 
+  AssetSchema.virtual("categories",
+     { ref: "Category", 
+       localField: "_id", foreignField: "assets", 
+ });
 
 export const AssetModel = model("Asset", AssetSchema);
