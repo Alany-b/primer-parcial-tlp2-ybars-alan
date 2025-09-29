@@ -27,13 +27,13 @@ const UserSchema = new Schema(
       unique: true,
       required:true,
       },
-      firstName: {
+      first_name: {
         type: String,
         required:true,
         minlength: 2,
         maxlength: 50,
       },
-      lastName: {
+      last_name: {
         type: String,
         required:true,
         minlength: 2,
@@ -63,7 +63,7 @@ userSchema.methods.softDelete = async function softDelete() {
     return await this.updateOne({deletedAt: Date.now()})
 }
  //CASCADE ELIMINATION
- userSchema.pre("findByIdAndUpdate", async (doc) => {
+ UserSchema.pre("findByIdAndUpdate", async (doc) => {
   if (!doc) return;
 
   if (doc.deletedAt !== null) {
@@ -75,10 +75,10 @@ userSchema.methods.softDelete = async function softDelete() {
   }
 });
 // POPULATES INVERSOS
-userSchema.virtual("assets", {
-  ref: "assets",
+UserSchema.virtual("assets", {
+  ref: "Asset",
   localField: "_id",
-  foreignField: "author",
+  foreignField: "responsible",
   justOne: false,
 });
 
