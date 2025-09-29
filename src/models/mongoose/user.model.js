@@ -59,7 +59,7 @@ const UserSchema = new Schema(
 )
 // ! FALTA COMPLETAR ACA
 //SOFT DELETE
-userSchema.methods.softDelete = async function softDelete() {
+UserSchema.methods.softDelete = async function softDelete() {
     return await this.updateOne({deletedAt: Date.now()})
 }
  //CASCADE ELIMINATION
@@ -82,7 +82,7 @@ UserSchema.virtual("assets", {
   justOne: false,
 });
 
-userSchema.set("toJSON", { virtuals: true });
+UserSchema.set("toJSON", { virtuals: true });
 
 
 export const UserModel = model("User", UserSchema);
