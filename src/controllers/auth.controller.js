@@ -6,6 +6,7 @@ import bcrypt from "bcrypt";
 export const register = async (req, res) => {
   try {
     // TODO: crear usuario con password hasheada y profile embebido
+    //HASH
     const hashedPassword = await bcrypt.hash(password, 10);
     const newUser = new UserModel({ username, email, password: hashedPassword, role, profile:
        { employee_number, first_name, last_name, phone, }, });
@@ -27,7 +28,10 @@ export const login = async (req, res) => {
      const validPassword = await bcrypt.compare(password, user.password); 
      if (!validPassword) 
       { return res.status(400).json({ msg: "Credenciales inválidas" }); } 
-   
+//TOKEN
+
+   const token = jwt.sign( { id: user._id, role: user.role },
+    process.env.JWT_SECRET,  { expiresIn: "1d" } );
     
     return res.status(200).json({ msg: "Usuario logueado correctamente" });
   } catch (error) {
